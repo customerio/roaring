@@ -33,8 +33,8 @@ func TestParOr64HighKeyChunkBoundary(t *testing.T) {
 
 	t.Run("distinct_high32_near_maxUint32_sweep", func(t *testing.T) {
 		for _, workers := range []int{1, 2, 3, 4, 8} {
-			for span := 2; span <= 40; span++ {
-				loKey := uint64(math.MaxUint32-span+1) << 32
+			for span := uint64(2); span <= 40; span++ {
+				loKey := (uint64(math.MaxUint32) - span + 1) << 32
 				hiKey := uint64(math.MaxUint32) << 32
 				lo := loKey | 1
 				hi := hiKey | 2
