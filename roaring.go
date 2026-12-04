@@ -13,8 +13,8 @@ import (
 	"math/bits"
 	"strconv"
 
-	"github.com/RoaringBitmap/roaring/v2/internal"
 	"github.com/bits-and-blooms/bitset"
+	"github.com/customerio/roaring/v2/internal"
 )
 
 // Bitmap represents a compressed bitmap where you can add integers.

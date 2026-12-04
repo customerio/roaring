@@ -376,6 +376,9 @@ func ParOr(parallelism int, bitmaps ...*Bitmap) *Bitmap {
 	} else {
 		chunkCount = parallelism * 4
 		chunkSize = (keyRange + chunkCount - 1) / chunkCount
+		// Recompute exact chunk count so no trailing chunk starts past hKey
+		// (which would wrap uint16 when lKey+i*chunkSize >= 65536).
+		chunkCount = (keyRange + chunkSize - 1) / chunkSize
 	}
 
 	if chunkCount*chunkSize < keyRange {

@@ -8,8 +8,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/RoaringBitmap/roaring/v2"
-	"github.com/RoaringBitmap/roaring/v2/internal"
+	"github.com/customerio/roaring/v2"
+	"github.com/customerio/roaring/v2/internal"
 )
 
 const (
@@ -649,7 +649,7 @@ func (rb *Bitmap) Xor(x2 *Bitmap) {
 					break
 				}
 			} else if s1 > s2 {
-				c := x2.highlowcontainer.getWritableContainerAtIndex(pos2)
+				c := x2.highlowcontainer.getContainerAtIndex(pos2).Clone()
 				rb.highlowcontainer.insertNewKeyValueAt(pos1, x2.highlowcontainer.getKeyAtIndex(pos2), c)
 				length1++
 				pos1++
@@ -658,7 +658,7 @@ func (rb *Bitmap) Xor(x2 *Bitmap) {
 				// TODO: couple be computed in-place for reduced memory usage
 				c := roaring.Xor(rb.highlowcontainer.getContainerAtIndex(pos1), x2.highlowcontainer.getContainerAtIndex(pos2))
 				if !c.IsEmpty() {
-					rb.highlowcontainer.setContainerAtIndex(pos1, c)
+					rb.highlowcontainer.replaceKeyAndContainerAtIndex(pos1, s1, c, false)
 					pos1++
 				} else {
 					rb.highlowcontainer.removeAtIndex(pos1)

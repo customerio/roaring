@@ -120,9 +120,11 @@ func (b *BSI) SetBigValue(columnID uint64, value *big.Int) {
 			// bA[oldSignPos]), sign-extension requires that all intermediate bit
 			// positions between oldSignPos and the new sign position also be set.
 			// Copy the old sign bitmap into every new slot (sign extension).
-			newSignPos := len(b.bA) - 1
-			for i := oldSignPos + 1; i <= newSignPos; i++ {
-				b.bA[i].Or(&b.bA[oldSignPos])
+			if oldSignPos >= 0 {
+				newSignPos := len(b.bA) - 1
+				for i := oldSignPos + 1; i <= newSignPos; i++ {
+					b.bA[i].Or(&b.bA[oldSignPos])
+				}
 			}
 		}
 	}
@@ -151,9 +153,11 @@ func (b *BSI) SetBigMany(foundSet *Bitmap, value *big.Int) {
 				b.bA = append(b.bA, Bitmap{})
 			}
 			// Sign-extend existing negative entries into the new bit slots.
-			newSignPos := len(b.bA) - 1
-			for i := oldSignPos + 1; i <= newSignPos; i++ {
-				b.bA[i].Or(&b.bA[oldSignPos])
+			if oldSignPos >= 0 {
+				newSignPos := len(b.bA) - 1
+				for i := oldSignPos + 1; i <= newSignPos; i++ {
+					b.bA[i].Or(&b.bA[oldSignPos])
+				}
 			}
 		}
 	}

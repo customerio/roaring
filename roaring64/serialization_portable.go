@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/RoaringBitmap/roaring/v2"
+	"github.com/customerio/roaring/v2"
 )
 
 // maxPortableBucketCount bounds the bucket count a portable stream may declare:

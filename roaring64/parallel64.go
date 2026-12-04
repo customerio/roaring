@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"runtime"
 
-	"github.com/RoaringBitmap/roaring/v2"
+	"github.com/customerio/roaring/v2"
 )
 
 var defaultWorkerCount = runtime.NumCPU()
@@ -60,6 +60,9 @@ func ParOr(parallelism int, bitmaps ...*Bitmap) *Bitmap {
 	} else {
 		chunkCount = int64(parallelism) * 4
 		chunkSize = (int64(keyRange) + chunkCount - 1) / chunkCount
+		// Recompute exact chunk count so no trailing chunk starts past hKey
+		// (which would wrap uint32 when int64(lKey)+i*chunkSize >= 1<<32).
+		chunkCount = (int64(keyRange) + chunkSize - 1) / chunkSize
 	}
 
 	if chunkCount*chunkSize < int64(keyRange) {
